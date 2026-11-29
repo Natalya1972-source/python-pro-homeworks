@@ -1,0 +1,69 @@
+<div class="catalog-book-card">
+
+    <a href="{% url 'books:book_detail' book.pk %}">
+
+        {% if book.cover %}
+            <img src="{{ book.cover.url }}"
+                 alt="{{ book.title }}"
+                 class="catalog-book-cover">
+        {% else %}
+            <div class="catalog-cover-placeholder">
+                📚
+                <h3>{{ book.title }}</h3>
+            </div>
+        {% endif %}
+
+    </a>
+
+    <div class="catalog-book-info">
+
+        <h3>{{ book.title }}</h3>
+
+        <p>{{ book.author }}</p>
+
+        <p class="catalog-book-category">
+            {{ book.category.name }}
+        </p>
+
+        <p class="catalog-book-price">
+            {{ book.price|floatformat:2 }} грн
+        </p>
+
+        {% if book.stock > 0 %}
+
+            <p class="catalog-stock">
+                ✓ В наявності: {{ book.stock }} шт.
+            </p>
+
+            <form method="post"
+                  action="{% url 'cart:add' book.pk %}">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="quantity"
+                       value="1">
+
+                <button type="submit"
+                        class="catalog-cart-button">
+                    🛒 До кошика
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p class="catalog-no-stock">
+                Немає в наявності
+            </p>
+
+        {% endif %}
+
+        <a class="catalog-detail-button"
+           href="{% url 'books:book_detail' book.pk %}">
+            Детальніше
+        </a>
+
+    </div>
+
+</div>

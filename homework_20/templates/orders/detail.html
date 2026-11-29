@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}
+Замовлення №{{ order.pk }}
+{% endblock %}
+
+{% block content %}
+
+<h1>📦 Замовлення №{{ order.pk }}</h1>
+
+{% for message in messages %}
+
+    <div class="cart-message {{ message.tags }}">
+        {{ message }}
+    </div>
+
+{% endfor %}
+
+<div class="order-info">
+
+    <p>
+        <strong>Покупець:</strong>
+        {{ order.customer.username }}
+    </p>
+
+    <p>
+        <strong>Дата замовлення:</strong>
+        {{ order.created_at|date:"d.m.Y H:i" }}
+    </p>
+
+    <p>
+        <strong>Статус:</strong>
+
+        <span class="order-status {{ order.status }}">
+            {{ order.get_status_display }}
+        </span>
+
+    </p>
+
+</div>
+
+<h2>Придбані книги</h2>
+
+<div class="cart-wrapper">
+
+    <table class="cart-table">
+
+        <thead>
+
+            <tr>
+                <th>Назва книги</th>
+                <th>Ціна, грн</th>
+                <th>Кількість</th>
+                <th>Сума, грн</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for item in items %}
+
+                <tr>
+
+                    <td>
+                        {{ item.book.title }}
+                    </td>
+
+                    <td>
+                        {{ item.price|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {{ item.quantity }}
+                    </td>
+
+                    <td>
+                        {{ item.total_price|floatformat:2 }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="cart-summary">
+
+    <h2>
+        Загальна вартість:
+        {{ order.total_price|floatformat:2 }} грн
+    </h2>
+
+</div>
+
+<a class="button" href="{% url 'orders:list' %}">
+    ← Мої замовлення
+</a>
+
+<a class="button" href="{% url 'books:book_list' %}">
+    Продовжити покупки
+</a>
+
+{% endblock %}
+

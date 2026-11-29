@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+Мої замовлення
+{% endblock %}
+
+{% block content %}
+
+<h1>📋 Мої замовлення</h1>
+
+{% if orders %}
+
+    <div class="cart-wrapper">
+
+        <table class="cart-table">
+
+            <thead>
+                <tr>
+                    <th>№ замовлення</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Сума, грн</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                    <tr>
+
+                        <td>№ {{ order.pk }}</td>
+
+                        <td>
+                            {{ order.created_at|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            <span class="order-status {{ order.status }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ order.total_price|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            <a class="button"
+                               href="{% url 'orders:detail' order.pk %}">
+                                Детальніше
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% else %}
+
+    <div class="card green">
+
+        <h2>У вас ще немає замовлень</h2>
+
+        <p>
+            Завітайте до нашого каталогу
+            та оберіть цікаві книги.
+        </p>
+
+    </div>
+
+{% endif %}
+
+<a class="button" href="{% url 'books:book_list' %}">
+    ← До каталогу
+</a>
+
+{% endblock %}

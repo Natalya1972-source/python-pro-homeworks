@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}
+Каталог книг
+{% endblock %}
+
+{% block content %}
+
+<h1>📚 Каталог книг</h1>
+
+<!-- Пошук -->
+
+<div class="catalog-search">
+
+    <form method="get"
+          action="{% url 'books:book_list' %}">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ request.GET.q }}"
+            placeholder="Пошук за назвою або автором"
+        >
+
+        {% if request.GET.category %}
+
+            <input
+                type="hidden"
+                name="category"
+                value="{{ request.GET.category }}"
+            >
+
+        {% endif %}
+
+        <button type="submit">
+            🔍 Знайти
+        </button>
+
+        <a class="button"
+           href="{% url 'books:book_list' %}">
+            Скинути
+        </a>
+
+    </form>
+
+</div>
+
+<!-- Категорії -->
+
+<div class="catalog-categories">
+
+    <a class="category-link"
+       href="{% url 'books:book_list' %}{% querystring category=None page=None %}">
+        Усі книги
+    </a>
+
+    {% for category in categories %}
+
+        <a class="category-link {% if request.GET.category == category.slug %}active{% endif %}"
+           href="{% url 'books:book_list' %}{% querystring category=category.slug page=None %}">
+
+            {{ category.name }}
+
+        </a>
+
+    {% endfor %}
+
+</div>
+
+<!-- Каталог -->
+
+{% if object_list %}
+
+    <div class="catalog-grid">
+
+        {% for book in object_list %}
+
+            {% include "includes/book_card.html" with book=book %}
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="card green">
+
+        <h2>Книги не знайдено</h2>
+
+        <p>Спробуйте змінити параметри пошуку.</p>
+
+    </div>
+
+{% endif %}
+
+<!-- Пагінація -->
+
+{% if is_paginated %}
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <a href="{% querystring page=1 %}">
+                « Перша
+            </a>
+
+            <a href="{% querystring page=page_obj.previous_page_number %}">
+                ← Назад
+            </a>
+
+        {% endif %}
+
+        <span class="current-page">
+
+            Сторінка {{ page_obj.number }}
+            з {{ page_obj.paginator.num_pages }}
+
+        </span>
+
+        {% if page_obj.has_next %}
+
+            <a href="{% querystring page=page_obj.next_page_number %}">
+                Далі →
+            </a>
+
+            <a href="{% querystring page=page_obj.paginator.num_pages %}">
+                Остання »
+            </a>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
