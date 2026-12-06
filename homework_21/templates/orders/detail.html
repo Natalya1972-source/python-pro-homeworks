@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}
+Замовлення №{{ order.pk }}
+{% endblock %}
+
+{% block content %}
+
+<h1>📦 Замовлення №{{ order.pk }}</h1>
+
+<!-- Повідомлення -->
+
+{% for message in messages %}
+
+    <div class="cart-message {{ message.tags }}">
+        {{ message }}
+    </div>
+
+{% endfor %}
+
+
+<!-- Інформація про замовлення -->
+
+<div class="order-info">
+
+    <p>
+        <strong>Покупець:</strong>
+        {{ order.customer.username }}
+    </p>
+
+    <p>
+        <strong>Дата замовлення:</strong>
+        {{ order.created_at|date:"d.m.Y H:i" }}
+    </p>
+
+    <p>
+        <strong>Статус замовлення:</strong>
+
+        <span class="order-status {{ order.status }}">
+            {{ order.get_status_display }}
+        </span>
+    </p>
+
+    <p>
+        <strong>Статус оплати:</strong>
+
+        {% if paid_payment %}
+
+            <span class="payment-status paid">
+                {% if paid_payment.provider == "demo" %}
+                    ✓ Оплачено (симуляція)
+                {% else %}
+                    ✓ Оплачено (Stripe test)
+                {% endif %}
+            </span>
+
+        {% elif refunded_payment %}
+
+            <span class="payment-status refunded">
+                Кошти повернено
+            </span>
+
+        {% else %}
+
+            <span class="payment-status unpaid">
+                Не оплачено
+            </span>
+
+        {% endif %}
+
+    </p>
+
+</div>
+
+
+<!-- Книги -->
+
+<h2>📚 Книги в замовленні</h2>
+
+<div class="cart-wrapper">
+
+    <table class="cart-table">
+
+        <thead>
+            <tr>
+                <th>Обкладинка</th>
+                <th>Назва книги</th>
+                <th>Ціна, грн</th>
+                <th>Кількість</th>
+                <th>Сума, грн</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in items %}
+
+                <tr>
+
+                    <td>
+
+                        {% if item.book.cover %}
+
+                            <img
+                                src="{{ item.book.cover.url }}"
+                                alt="{{ item.book.title }}"
+                                class="order-book-cover"
+                            >
+
+                        {% else %}
+
+                            📚
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        <strong>{{ item.book.title }}</strong>
+                        <p>{{ item.book.author }}</p>
+                    </td>
+
+                    <td>
+                        {{ item.price|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {{ item.quantity }}
+                    </td>
+
+                    <td>
+                        {{ item.total_price|floatformat:2 }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<!-- Загальна вартість -->
+
+<div class="cart-summary">
+
+    <h2>
+        Загальна вартість:
+        {{ order.total_price|floatformat:2 }} грн
+    </h2>
+
+</div>
+
+
+<!-- Панель оплати -->
+
+<div class="payment-panel">
+
+    <h2>💳 Оплата замовлення</h2>
+
+    {% if paid_payment %}
+
+        <div class="payment-success">
+
+            <h2>✓ Оплату підтверджено!</h2>
+
+            <p>
+                Номер платежу: №{{ paid_payment.pk }}
+            </p>
+
+            <p>
+                Сума:
+                {{ paid_payment.amount|floatformat:2 }}
+                грн
+            </p>
+
+            <p>
+                Дата оплати:
+                {{ paid_payment.paid_at|date:"d.m.Y H:i" }}
+            </p>
+
+            <p>
+                Платіжна система:
+                {{ paid_payment.get_provider_display }}
+            </p>
+
+            <p>
+                Це тестовий платіж.
+                Реальні кошти не списувалися.
+            </p>
+
+        </div>
+
+    {% elif refunded_payment %}
+
+        <p>Кошти повернено. Повторна оплата недоступна.</p>
+
+    {% elif order.status == "cancelled" %}
+
+        <div class="payment-error">
+            Замовлення скасовано.
+            Оплата недоступна.
+        </div>
+
+    {% elif demo_enabled %}
+
+        <p class="payment-description">
+            Навчальна симуляція оплати
+        </p>
+
+        <span class="payment-test-label">
+            Тестовий режим
+        </span>
+
+        <form method="post"
+              action="{% url 'payments:demo' order.pk %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="payment-button">
+
+                💳 Тестова оплата
+                {{ order.total_price|floatformat:2 }} грн
+
+            </button>
+
+        </form>
+
+        <p class="payment-note">
+            🔒 Банківська картка не потрібна.
+            Реальні кошти не списуються.
+        </p>
+
+    {% else %}
+
+        <p class="payment-description">
+            Безпечна оплата через Stripe
+        </p>
+
+        <span class="payment-test-label">
+            Тестовий режим Stripe
+        </span>
+
+        <form method="post"
+              action="{% url 'payments:checkout' order.pk %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="payment-button">
+
+                💳 Оплатити
+                {{ order.total_price|floatformat:2 }} грн
+
+            </button>
+
+        </form>
+
+        <p class="payment-note">
+            🔒 Дані банківської картки
+            не зберігаються в магазині.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Навігація -->
+
+<div class="order-navigation">
+
+    <a class="button"
+       href="{% url 'orders:list' %}">
+        ← Мої замовлення
+    </a>
+
+    <a class="button"
+       href="{% url 'books:book_list' %}">
+        Продовжити покупки
+    </a>
+
+</div>
+
+{% endblock %}

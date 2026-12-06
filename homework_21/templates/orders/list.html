@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}
+Мої замовлення
+{% endblock %}
+
+{% block content %}
+
+<h1>📋 Мої замовлення</h1>
+
+
+{% for message in messages %}
+
+    <div class="cart-message {{ message.tags }}">
+        {{ message }}
+    </div>
+
+{% endfor %}
+
+
+{% if orders %}
+
+    <div class="cart-wrapper">
+
+        <table class="cart-table">
+
+            <thead>
+
+                <tr>
+                    <th>№ замовлення</th>
+                    <th>Дата</th>
+                    <th>Статус замовлення</th>
+                    <th>Статус оплати</th>
+                    <th>Сума, грн</th>
+                    <th>Дії</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+                            <strong>№ {{ order.pk }}</strong>
+                        </td>
+
+                        <td>
+                            {{ order.created_at|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+
+                            <span class="order-status {{ order.status }}">
+
+                                {{ order.get_status_display }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if order.is_demo_paid %}
+
+                                <span class="payment-status paid">
+                                    ✓ Оплачено (симуляція)
+                                </span>
+
+                            {% elif order.is_stripe_paid %}
+
+                                <span class="payment-status paid">
+                                    ✓ Оплачено (Stripe test)
+                                </span>
+
+                            {% elif order.is_refunded %}
+
+                                <span class="payment-status refunded">
+                                    Кошти повернено
+                                </span>
+
+                            {% elif order.status == "cancelled" %}
+
+                                <span class="payment-status cancelled">
+                                    Скасовано
+                                </span>
+
+                            {% elif order.is_payment_pending %}
+
+                                <span class="payment-status pending">
+                                    Очікується оплата
+                                </span>
+
+                            {% else %}
+
+                                <span class="payment-status unpaid">
+                                    Не оплачено
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+                                {{ order.total_price|floatformat:2 }}
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <a class="button"
+                               href="{% url 'orders:detail' order.pk %}">
+
+                                Детальніше
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% else %}
+
+    <div class="order-info">
+
+        <h2>У вас поки немає замовлень</h2>
+
+        <p>
+            Перейдіть до каталогу та оберіть
+            цікаві для вас книги.
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+<div class="order-navigation">
+
+    <a class="button"
+       href="{% url 'books:book_list' %}">
+
+        ← До каталогу
+
+    </a>
+
+</div>
+
+{% endblock %}
