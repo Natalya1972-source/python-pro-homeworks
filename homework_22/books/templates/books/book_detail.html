@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {{ book.title }}
+{% endblock %}
+
+
+{% block content %}
+
+<div
+    class="card green"
+    style="
+        max-width: 750px;
+        margin: 30px auto;
+        padding: 40px;
+    "
+>
+
+    <!-- Обкладинка книги -->
+
+    {% if book.cover %}
+
+        <div style="text-align: center; margin-bottom: 25px;">
+
+            <img
+                src="{{ book.cover.url }}"
+                alt="{{ book.title }}"
+                style="
+                    width: 100%;
+                    max-width: 260px;
+                    height: auto;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                "
+            >
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Назва та автор -->
+
+    <h1>
+        {{ book.title }}
+    </h1>
+
+    <h3>
+        {{ book.author }}
+    </h3>
+
+    <p>
+        <strong>
+            {% translate "Категорія" %}:
+        </strong>
+
+        {{ book.category.name }}
+    </p>
+
+
+    <!-- Опис книги -->
+
+    <p style="font-size: 18px;">
+        {{ book.description }}
+    </p>
+
+
+    <!-- Ціна -->
+
+    <p class="price">
+        {{ book.price|floatformat:2 }}
+        {% translate "грн" %}
+    </p>
+
+
+    <!-- Наявність книги -->
+
+    {% if book.stock > 0 %}
+
+        <p>
+            <strong>
+                {% translate "В наявності" %}:
+            </strong>
+
+            {{ book.stock }} {% translate "шт." %}
+        </p>
+
+
+        <!-- Додавання до кошика -->
+
+        <form method="post"
+              action="{% url 'cart:add' book.pk %}">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="quantity"
+                value="1"
+            >
+
+            <button type="submit"
+                    class="button">
+
+                🛒 {% translate "До кошика" %}
+
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+            <strong>
+                {% translate "Немає в наявності" %}
+            </strong>
+        </p>
+
+    {% endif %}
+
+
+    <!-- Редагування книги -->
+
+    {% if perms.books.change_book %}
+
+        <a
+            class="button"
+            href="{% url 'books:book_edit' book.pk %}"
+        >
+
+            ✏️ {% translate "Редагувати" %}
+
+        </a>
+
+    {% endif %}
+
+
+    <!-- Видалення книги -->
+
+    {% if perms.books.delete_book %}
+
+        <a
+            class="button"
+            href="{% url 'books:book_delete' book.pk %}"
+        >
+
+            🗑 {% translate "Видалити" %}
+
+        </a>
+
+    {% endif %}
+
+
+    <!-- Повернення до каталогу -->
+
+    <a
+        class="button"
+        href="{% url 'books:book_list' %}"
+    >
+
+        ← {% translate "Назад до каталогу" %}
+
+    </a>
+
+</div>
+
+{% endblock %}
+
