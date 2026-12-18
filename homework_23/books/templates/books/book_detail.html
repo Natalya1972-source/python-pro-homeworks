@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {{ book.title }}
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+    #book-card [hidden] {
+        display: none !important;
+    }
+</style>
+
+<div
+    id="book-card"
+    class="card green"
+    style="
+        max-width: 750px;
+        margin: 30px auto;
+        padding: 40px;
+    "
+>
+
+    <!-- Обкладинка книги -->
+
+    {% if book.cover %}
+
+        <div style="text-align: center; margin-bottom: 25px;">
+
+            <img
+                src="{{ book.cover.url }}"
+                alt="{{ book.title }}"
+                style="
+                    width: 100%;
+                    max-width: 260px;
+                    height: auto;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                "
+            >
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Назва та автор -->
+
+    <h1>
+        {{ book.title }}
+    </h1>
+
+    <h3>
+        {{ book.author }}
+    </h3>
+
+    <p>
+        <strong>
+            {% translate "Категорія" %}:
+        </strong>
+
+        {{ book.category.name }}
+    </p>
+
+
+    <!-- Опис книги -->
+
+    <p style="font-size: 18px;">
+        {{ book.description }}
+    </p>
+
+
+    <!-- Ціна -->
+
+    <p class="price">
+
+        {{ book.price|floatformat:2 }}
+
+        {% translate "грн" %}
+
+    </p>
+
+
+    <!-- Асинхронне оновлення наявності -->
+
+    <div
+        id="stock-status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-url="{% url 'books:book_availability' book.pk %}"
+    >
+
+        <p
+            id="stock-available"
+            style="color: #287744;"
+            {% if book.stock <= 0 %}hidden{% endif %}
+        >
+
+            <strong>
+                ✓ {% translate "В наявності" %}:
+            </strong>
+
+            <span id="stock-count">
+                {{ book.stock }}
+            </span>
+
+            {% translate "шт." %}
+
+        </p>
+
+
+        <p
+            id="stock-unavailable"
+            style="color: #b64040;"
+            {% if book.stock > 0 %}hidden{% endif %}
+        >
+
+            <strong>
+                {% translate "Немає в наявності" %}
+            </strong>
+
+        </p>
+
+
+        <p
+            id="stock-error"
+            style="color: #a66b20;"
+            hidden
+        >
+
+            {% translate "Не вдалося оновити наявність книги." %}
+
+        </p>
+
+    </div>
+
+
+    <!-- Додавання до кошика -->
+
+    <form
+        id="cart-form"
+        method="post"
+        action="{% url 'cart:add' book.pk %}"
+        {% if book.stock <= 0 %}hidden{% endif %}
+    >
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="quantity"
+            value="1"
+        >
+
+        <button
+            id="cart-button"
+            type="submit"
+            class="button"
+            {% if book.stock <= 0 %}disabled{% endif %}
+        >
+
+            🛒 {% translate "До кошика" %}
+
+        </button>
+
+    </form>
+
+
+    <!-- Редагування книги -->
+
+    {% if perms.books.change_book %}
+
+        <a
+            class="button"
+            href="{% url 'books:book_edit' book.pk %}"
+        >
+
+            ✏️ {% translate "Редагувати" %}
+
+        </a>
+
+    {% endif %}
+
+
+    <!-- Видалення книги -->
+
+    {% if perms.books.delete_book %}
+
+        <a
+            class="button"
+            href="{% url 'books:book_delete' book.pk %}"
+        >
+
+            🗑 {% translate "Видалити" %}
+
+        </a>
+
+    {% endif %}
+
+
+    <!-- Повернення до каталогу -->
+
+    <a
+        class="button"
+        href="{% url 'books:book_list' %}"
+    >
+
+        ← {% translate "Назад до каталогу" %}
+
+    </a>
+
+</div>
+
+
+<!-- Асинхронна перевірка наявності книги -->
+
+<script>
+
+    (() => {
+
+        const stockStatus =
+            document.getElementById("stock-status");
+
+        const stockCount =
+            document.getElementById("stock-count");
+
+        const stockAvailable =
+            document.getElementById("stock-available");
+
+        const stockUnavailable =
+            document.getElementById("stock-unavailable");
+
+        const stockError =
+            document.getElementById("stock-error");
+
+        const cartForm =
+            document.getElementById("cart-form");
+
+        const cartButton =
+            document.getElementById("cart-button");
+
+        const availabilityUrl =
+            stockStatus.dataset.url;
+
+
+        // Оновлення інформації на сторінці
+
+        function updateStock(stock, available) {
+
+            const newStock = String(stock);
+
+            if (stockCount.textContent.trim() !== newStock) {
+
+                stockCount.textContent = newStock;
+
+            }
+
+            stockAvailable.hidden = !available;
+
+            stockUnavailable.hidden = available;
+
+            cartForm.hidden = !available;
+
+            cartButton.disabled = !available;
+
+        }
+
+
+        // Асинхронний HTTP-запит
+
+        async function checkAvailability() {
+
+            try {
+
+                const response = await fetch(
+                    availabilityUrl,
+                    {
+                        method: "GET",
+                        cache: "no-store"
+                    }
+                );
+
+
+                // Якщо книгу видалено
+
+                if (response.status === 404) {
+
+                    updateStock(0, false);
+
+                    stockError.hidden = true;
+
+                    return;
+
+                }
+
+
+                // Перевіряємо відповідь сервера
+
+                if (!response.ok) {
+
+                    throw new Error("HTTP error");
+
+                }
+
+
+                // Отримуємо JSON
+
+                const data = await response.json();
+
+
+                // Оновлюємо наявність
+
+                updateStock(
+                    data.stock,
+                    data.available
+                );
+
+                stockError.hidden = true;
+
+
+                console.log(
+                    "Наявність книги оновлено:",
+                    data
+                );
+
+            } catch (error) {
+
+                stockError.hidden = false;
+
+                console.error(
+                    "Помилка перевірки наявності:",
+                    error
+                );
+
+            } finally {
+
+                // Наступна перевірка через 10 секунд
+
+                setTimeout(
+                    checkAvailability,
+                    10000
+                );
+
+            }
+
+        }
+
+
+        // Перша перевірка після відкриття сторінки
+
+        checkAvailability();
+
+    })();
+
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,405 @@
+# English translation for My Bookshelf.
+# Copyright (C) 2026
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: My Bookshelf 1.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ======================================
+# HEADER
+# ======================================
+
+msgid "Моя книжкова полиця"
+msgstr "My Bookshelf"
+
+msgid "Головна"
+msgstr "Home"
+
+msgid "Каталог"
+msgstr "Catalog"
+
+msgid "Кошик"
+msgstr "Cart"
+
+msgid "Мої замовлення"
+msgstr "My Orders"
+
+msgid "Додати книгу"
+msgstr "Add Book"
+
+msgid "Статистика"
+msgstr "Statistics"
+
+msgid "Адмінка"
+msgstr "Admin"
+
+msgid "Вітаємо,"
+msgstr "Welcome,"
+
+msgid "Вийти"
+msgstr "Log Out"
+
+msgid "Увійти"
+msgstr "Log In"
+
+msgid "Реєстрація"
+msgstr "Register"
+
+# ======================================
+# HOME PAGE
+# ======================================
+
+msgid "Ласкаво просимо до книжкового магазину"
+msgstr "Welcome to the Bookstore"
+
+msgid "Тут зібрані книги з економіки, фінансів, психології, здорового харчування, спорту та енергетики."
+msgstr "Discover books on economics, finance, psychology, healthy eating, sports and energy."
+
+msgid "Переглянути всі книги"
+msgstr "Browse All Books"
+
+msgid "Категорії"
+msgstr "Categories"
+
+msgid "Переглянути книги"
+msgstr "Browse Books"
+
+msgid "Нові надходження"
+msgstr "New Arrivals"
+
+# ======================================
+# BOOK CATALOG
+# ======================================
+
+msgid "Каталог книг"
+msgstr "Book Catalog"
+
+msgid "Усі книги"
+msgstr "All Books"
+
+msgid "Пошук за назвою або автором"
+msgstr "Search by title or author"
+
+msgid "Знайти"
+msgstr "Search"
+
+msgid "Скинути"
+msgstr "Reset"
+
+msgid "Автор"
+msgstr "Author"
+
+msgid "Категорія"
+msgstr "Category"
+
+msgid "Опис"
+msgstr "Description"
+
+msgid "Ціна"
+msgstr "Price"
+
+msgid "грн"
+msgstr "UAH"
+
+msgid "В наявності"
+msgstr "In Stock"
+
+msgid "Немає в наявності"
+msgstr "Out of Stock"
+
+msgid "До кошика"
+msgstr "Add to Cart"
+
+msgid "Детальніше"
+msgstr "View Details"
+
+msgid "Книги не знайдено"
+msgstr "No Books Found"
+
+msgid "Спробуйте змінити параметри пошуку."
+msgstr "Try changing your search criteria."
+
+msgid "Перша"
+msgstr "First"
+
+msgid "Назад"
+msgstr "Back"
+
+msgid "Далі"
+msgstr "Next"
+
+msgid "Остання"
+msgstr "Last"
+
+msgid "Сторінка"
+msgstr "Page"
+
+# ======================================
+# SHOPPING CART
+# ======================================
+
+msgid "Ваш кошик"
+msgstr "Your Shopping Cart"
+
+msgid "Книга"
+msgstr "Book"
+
+msgid "Кількість"
+msgstr "Quantity"
+
+msgid "Сума"
+msgstr "Amount"
+
+msgid "Всього"
+msgstr "Total"
+
+msgid "Загальна вартість"
+msgstr "Total Price"
+
+msgid "Видалити"
+msgstr "Remove"
+
+msgid "Оновити"
+msgstr "Update"
+
+msgid "Очистити кошик"
+msgstr "Clear Cart"
+
+msgid "Ваш кошик порожній"
+msgstr "Your Cart Is Empty"
+
+msgid "Продовжити покупки"
+msgstr "Continue Shopping"
+
+msgid "Оформити замовлення"
+msgstr "Place Order"
+
+# ======================================
+# ORDERS
+# ======================================
+
+msgid "Замовлення"
+msgstr "Order"
+
+msgid "Дата створення"
+msgstr "Created At"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Очікує оплати"
+msgstr "Awaiting Payment"
+
+msgid "Оплачено"
+msgstr "Paid"
+
+msgid "Скасовано"
+msgstr "Cancelled"
+
+msgid "Оплатити"
+msgstr "Pay Now"
+
+msgid "Деталі замовлення"
+msgstr "Order Details"
+
+# ======================================
+# FORMS
+# ======================================
+
+msgid "Назва"
+msgstr "Title"
+
+msgid "Обкладинка"
+msgstr "Book Cover"
+
+msgid "Зберегти"
+msgstr "Save"
+
+msgid "Редагувати"
+msgstr "Edit"
+
+msgid "Скасувати"
+msgstr "Cancel"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Ім'я користувача"
+msgstr "Username"
+
+msgid "Електронна пошта"
+msgstr "Email"
+
+# ======================================
+# STATISTICS
+# ======================================
+
+msgid "Статистика магазину"
+msgstr "Bookstore Statistics"
+
+msgid "Загальна кількість книг"
+msgstr "Total Books"
+
+msgid "Загальна кількість категорій"
+msgstr "Total Categories"
+
+msgid "Книг на складі"
+msgstr "Books in Stock"
+
+# ======================================
+# FOOTER
+# ======================================
+
+msgid "Усі права захищено"
+msgstr "All Rights Reserved"
+msgid "шт."
+msgstr "pcs."
+
+#, python-format
+msgid "Сторінка %(current)s з %(total)s"
+msgstr "Page %(current)s of %(total)s"
+msgid "Назад до каталогу"
+msgstr "Back to Catalog"
+# ======================================
+# ADDITIONAL CART TRANSLATIONS
+# ======================================
+
+msgid "Мій кошик"
+msgstr "My Shopping Cart"
+
+msgid "Назва книги"
+msgstr "Book Title"
+
+msgid "Дії"
+msgstr "Actions"
+
+msgid "До сплати"
+msgstr "Amount Due"
+
+msgid "Для оформлення замовлення необхідно увійти до свого облікового запису."
+msgstr "Please log in to your account to place an order."
+
+msgid "Ваш кошик поки порожній"
+msgstr "Your Shopping Cart Is Empty"
+
+msgid "Оберіть цікаві книги в нашому каталозі."
+msgstr "Discover interesting books in our catalog."
+
+# ======================================
+# ORDER HISTORY
+# ======================================
+
+msgid "№ замовлення"
+msgstr "Order Number"
+
+msgid "Дата"
+msgstr "Date"
+
+msgid "Статус замовлення"
+msgstr "Order Status"
+
+msgid "Статус оплати"
+msgstr "Payment Status"
+
+msgid "Оплачено (симуляція)"
+msgstr "Paid (Demo)"
+
+msgid "Оплачено (Stripe test)"
+msgstr "Paid (Stripe Test)"
+
+msgid "Кошти повернено"
+msgstr "Refunded"
+
+msgid "Очікується оплата"
+msgstr "Awaiting Payment"
+
+msgid "Не оплачено"
+msgstr "Unpaid"
+
+msgid "У вас поки немає замовлень"
+msgstr "You Have No Orders Yet"
+
+msgid "Перейдіть до каталогу та оберіть цікаві для вас книги."
+msgstr "Browse our catalog and choose books that interest you."
+
+msgid "До каталогу"
+msgstr "Back to Catalog"
+
+# ======================================
+# ORDER DETAILS
+# ======================================
+
+msgid "Покупець"
+msgstr "Customer"
+
+msgid "Дата замовлення"
+msgstr "Order Date"
+
+msgid "Книги в замовленні"
+msgstr "Books in Your Order"
+
+# ======================================
+# PAYMENT
+# ======================================
+
+msgid "Оплата замовлення"
+msgstr "Order Payment"
+
+msgid "Оплату підтверджено!"
+msgstr "Payment Confirmed!"
+
+msgid "Номер платежу"
+msgstr "Payment Number"
+
+msgid "Дата оплати"
+msgstr "Payment Date"
+
+msgid "Платіжна система"
+msgstr "Payment Provider"
+
+msgid "Це тестовий платіж. Реальні кошти не списувалися."
+msgstr "This is a test payment. No real money was charged."
+
+msgid "Кошти повернено. Повторна оплата недоступна."
+msgstr "The payment has been refunded. Further payment is unavailable."
+
+msgid "Замовлення скасовано. Оплата недоступна."
+msgstr "The order has been cancelled. Payment is unavailable."
+
+msgid "Навчальна симуляція оплати"
+msgstr "Educational Payment Simulation"
+
+msgid "Тестовий режим"
+msgstr "Test Mode"
+
+msgid "Тестова оплата"
+msgstr "Demo Payment"
+
+msgid "Банківська картка не потрібна. Реальні кошти не списуються."
+msgstr "No bank card is required. No real money is charged."
+
+msgid "Безпечна оплата через Stripe"
+msgstr "Secure Payment via Stripe"
+
+msgid "Тестовий режим Stripe"
+msgstr "Stripe Test Mode"
+
+msgid "Дані банківської картки не зберігаються в магазині."
+msgstr "Bank card details are not stored by the bookstore."
+
+msgid "Не вдалося оновити наявність книги."
+msgstr "Unable to update book availability."
+msgid "Підключення..."
+msgstr "Connecting..."
+
+msgid "Оновлення в реальному часі"
+msgstr "Live updates"
+
+msgid "Зв’язок втрачено. Повторне підключення..."
+msgstr "Connection lost. Reconnecting..."
+

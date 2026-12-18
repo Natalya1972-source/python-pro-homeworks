@@ -1,0 +1,13 @@
+Django==6.1.2
+django-debug-toolbar==8.0.0
+psycopg[binary]==3.2.13
+redis
+Pillow
+stripe
+
+# Фонові завдання
+celery[redis]
+
+# Асинхронність та WebSockets
+channels[daphne]
+channels-redis
