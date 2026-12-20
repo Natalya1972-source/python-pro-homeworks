@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.1.2, settings: book_store.test_settings (from ini)
+rootdir: /app
+configfile: pytest.ini
+plugins: cov-7.1.0, Faker-40.83.0, django-4.14.0
+collected 32 items
+
+books/test_ai_models.py .........                                        [ 28%]
+orders/test_ai_models.py ..........                                      [ 59%]
+payments/test_ai_models.py .............                                 [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.13/site-packages/pytest_django/plugin.py:394
+  /usr/local/lib/python3.13/site-packages/pytest_django/plugin.py:394: RemovedInDjango2028Warning: The EMAIL_BACKEND setting is deprecated. Migrate to MAILERS before Django 2028.
+    dj_settings.DATABASES  # noqa: B018
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                 Stmts   Miss   Cover   Missing
+---------------------------------------------------
+books/models.py         23      1  95.65%   24
+orders/models.py        37      1  97.30%   62
+payments/models.py      33      0 100.00%
+---------------------------------------------------
+TOTAL                   93      2  97.85%
+Required test coverage of 60% reached. Total coverage: 97.85%
+======================== 32 passed, 1 warning in 15.36s ========================

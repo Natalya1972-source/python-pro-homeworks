@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% translate "Мій кошик" %}
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    🛒 {% translate "Мій кошик" %}
+</h1>
+
+
+<!-- Повідомлення -->
+
+{% for message in messages %}
+
+    <div class="cart-message {{ message.tags }}">
+        {{ message }}
+    </div>
+
+{% endfor %}
+
+
+{% if cart_items %}
+
+    <div class="cart-wrapper">
+
+        <table class="cart-table">
+
+            <thead>
+
+                <tr>
+                    <th>
+                        {% translate "Назва книги" %}
+                    </th>
+
+                    <th>
+                        {% translate "Ціна" %},
+                        {% translate "грн" %}
+                    </th>
+
+                    <th>
+                        {% translate "Кількість" %}
+                    </th>
+
+                    <th>
+                        {% translate "Сума" %},
+                        {% translate "грн" %}
+                    </th>
+
+                    <th>
+                        {% translate "Дії" %}
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in cart_items %}
+
+                    <tr>
+
+                        <!-- Назва книги -->
+
+                        <td>
+
+                            <a href="{% url 'books:book_detail' item.book.pk %}">
+                                {{ item.book.title }}
+                            </a>
+
+                        </td>
+
+
+                        <!-- Ціна -->
+
+                        <td>
+                            {{ item.price|floatformat:2 }}
+                        </td>
+
+
+                        <!-- Кількість -->
+
+                        <td>
+
+                            <form method="post"
+                                  action="{% url 'cart:update' item.book.pk %}">
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="number"
+                                    name="quantity"
+                                    value="{{ item.quantity }}"
+                                    min="1"
+                                    max="{{ item.book.stock }}"
+                                    class="cart-quantity"
+                                    required
+                                >
+
+                                <button type="submit">
+                                    {% translate "Оновити" %}
+                                </button>
+
+                            </form>
+
+                        </td>
+
+
+                        <!-- Загальна вартість -->
+
+                        <td>
+                            {{ item.total_price|floatformat:2 }}
+                        </td>
+
+
+                        <!-- Видалення книги -->
+
+                        <td>
+
+                            <form method="post"
+                                  action="{% url 'cart:remove' item.book.pk %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="cart-remove">
+
+                                    {% translate "Видалити" %}
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Підсумки кошика -->
+
+    <div class="cart-summary">
+
+        <p>
+            {% translate "Загальна кількість книг" %}:
+
+            <strong>{{ total_quantity }}</strong>
+        </p>
+
+        <h2>
+            {% translate "До сплати" %}:
+
+            {{ total_price|floatformat:2 }}
+            {% translate "грн" %}
+        </h2>
+
+
+        <!-- Оформлення замовлення -->
+
+        {% if user.is_authenticated %}
+
+            <form method="post"
+                  action="{% url 'orders:create' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="checkout-button">
+
+                    ✓ {% translate "Оформити замовлення" %}
+
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                {% translate "Для оформлення замовлення необхідно увійти до свого облікового запису." %}
+            </p>
+
+            <a class="button"
+               href="{% url 'login' %}?next={% url 'cart:detail' %}">
+
+                {% translate "Увійти" %}
+
+            </a>
+
+        {% endif %}
+
+
+        <!-- Очищення кошика -->
+
+        <form method="post"
+              action="{% url 'cart:clear' %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="cart-remove">
+
+                {% translate "Очистити кошик" %}
+
+            </button>
+
+        </form>
+
+    </div>
+
+{% else %}
+
+
+    <!-- Порожній кошик -->
+
+    <div class="card green">
+
+        <h2>
+            {% translate "Ваш кошик поки порожній" %}
+        </h2>
+
+        <p>
+            {% translate "Оберіть цікаві книги в нашому каталозі." %}
+        </p>
+
+    </div>
+
+{% endif %}
+
+
+<!-- Повернення до каталогу -->
+
+<a class="button"
+   href="{% url 'books:book_list' %}">
+
+    ← {% translate "Продовжити покупки" %}
+
+</a>
+
+{% endblock %}

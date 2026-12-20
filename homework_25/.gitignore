@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+*.sqlite3
+data/
+
+.env
+
+.venv/
+venv/
+
+.idea/
+.vscode/
+
+*.log
+sqlite_data.json
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+/nul
+.env
