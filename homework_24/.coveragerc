@@ -1,0 +1,21 @@
+[run]
+source =
+    accounts
+    books
+    cart
+    orders
+    payments
+
+omit =
+    */migrations/*
+    */tests.py
+    */test_*.py
+    */*_tests.py
+    */tests/*
+
+[report]
+show_missing = True
+precision = 2
+
+[html]
+directory = htmlcov

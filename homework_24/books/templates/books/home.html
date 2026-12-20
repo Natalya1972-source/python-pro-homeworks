@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% translate "Головна" %} — {% translate "Моя книжкова полиця" %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Головний блок -->
+
+<section class="hero">
+
+    <h1>
+        {% translate "Ласкаво просимо до книжкового магазину" %}
+    </h1>
+
+    <p>
+        {% translate "Тут зібрані книги з економіки, фінансів, психології, здорового харчування, спорту та енергетики." %}
+    </p>
+
+    <a class="button"
+       href="{% url 'books:book_list' %}">
+
+        {% translate "Переглянути всі книги" %}
+
+    </a>
+
+</section>
+
+
+<!-- Категорії книг -->
+
+<section class="home-categories">
+
+    <h2>
+        {% translate "Категорії" %}
+    </h2>
+
+    <div class="grid">
+
+        {% for category in categories %}
+
+            <a class="category-link"
+               href="{% url 'books:book_list' %}?category={{ category.slug|urlencode }}">
+
+                <div class="card green">
+
+                    <h3>
+                        {{ category.name }}
+                    </h3>
+
+                    <p>
+                        {% translate "Переглянути книги" %} →
+                    </p>
+
+                </div>
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Нові надходження -->
+
+<section class="home-books">
+
+    <h2>
+        📚 {% translate "Нові надходження" %}
+    </h2>
+
+    {% if books %}
+
+        <div class="catalog-grid">
+
+            {% for book in books %}
+
+                {% include "includes/book_card.html" with book=book %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card green">
+
+            <p>
+                {% translate "Книги не знайдено" %}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <a class="button"
+       href="{% url 'books:book_list' %}">
+
+        {% translate "Переглянути всі книги" %}
+
+    </a>
+
+</section>
+
+{% endblock %}
